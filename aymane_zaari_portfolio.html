@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aymane Zaari — Bewerbungsportfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --rust: #c25b2a;
+    --slate: #2a3240;
+    --fog: #e8e4dc;
+    --white: #fafaf8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: multiply;
+  }
+  .cursor-trail {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: left 0.18s ease, top 0.18s ease, width 0.3s, height 0.3s;
+  }
+  a:hover ~ .cursor, button:hover ~ .cursor { width: 20px; height: 20px; }
+
+  /* ── NOISE TEXTURE overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0.6;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 4rem;
+    background: transparent;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(245, 240, 232, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  nav ul {
+    display: flex; gap: 2.4rem;
+    list-style: none;
+  }
+  nav ul a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    position: relative;
+    padding-bottom: 2px;
+  }
+  nav ul a::after {
+    content: '';
+    position: absolute; bottom: -2px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  nav ul a:hover::after { width: 100%; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--slate);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left::before {
+    content: 'AZ';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28vw;
+    color: rgba(255,255,255,0.03);
+    position: absolute;
+    top: -5%;
+    right: -8%;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.4em 1em;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeSlideUp 0.8s ease both;
+    animation-delay: 0.2s;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--white);
+    animation: fadeSlideUp 0.9s ease both;
+    animation-delay: 0.35s;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold-light);
+    display: block;
+  }
+  .hero-subtitle {
+    margin-top: 2rem;
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    max-width: 320px;
+    line-height: 1.7;
+    animation: fadeSlideUp 1s ease both;
+    animation-delay: 0.5s;
+  }
+  .hero-cta {
+    margin-top: 3rem;
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.9em 2.5em;
+    transition: background 0.3s, transform 0.3s;
+    animation: fadeSlideUp 1.1s ease both;
+    animation-delay: 0.65s;
+    width: fit-content;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+  }
+  .photo-frame {
+    width: 340px;
+    height: 420px;
+    position: relative;
+    animation: fadeIn 1.2s ease both;
+    animation-delay: 0.4s;
+  }
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: 20px;
+    right: -20px; bottom: -20px;
+    border: 2px solid var(--gold);
+    z-index: 0;
+  }
+  .photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(145deg, var(--fog) 0%, #d4cfc5 100%);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .photo-placeholder svg {
+    width: 100px; height: 100px;
+    opacity: 0.35;
+    color: var(--slate);
+  }
+  .photo-placeholder span {
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+    opacity: 0.5;
+  }
+  .hero-stats {
+    position: absolute;
+    bottom: 4rem;
+    right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .stat-item {
+    text-align: right;
+    animation: fadeSlideUp 1s ease both;
+  }
+  .stat-item:nth-child(2) { animation-delay: 0.2s; }
+  .stat-item:nth-child(3) { animation-delay: 0.4s; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.4);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    animation: bounce 2s infinite;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 7rem 0;
+  }
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    opacity: 0.4;
+    margin-bottom: 4px;
+  }
+
+  /* ── ÜBER MICH ── */
+  #ueber {
+    background: var(--white);
+  }
+  .ueber-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .ueber-text p {
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: rgba(13,13,13,0.75);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+  .ueber-text p strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .strengths-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .strength-card {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 1.2rem 1.4rem;
+    transition: transform 0.25s;
+  }
+  .strength-card:hover { transform: translateX(4px); }
+  .strength-card .icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .strength-card h4 {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.3rem;
+  }
+  .strength-card p {
+    font-size: 0.75rem;
+    color: rgba(0,0,0,0.5);
+    line-height: 1.5;
+  }
+  .motivation-block {
+    background: var(--slate);
+    color: var(--white);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .motivation-block::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 10rem;
+    position: absolute;
+    top: -2rem;
+    left: 1rem;
+    opacity: 0.06;
+    line-height: 1;
+    color: var(--gold);
+  }
+  .motivation-block p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    font-style: italic;
+    color: rgba(255,255,255,0.8);
+    position: relative;
+  }
+  .motivation-block cite {
+    display: block;
+    margin-top: 1.2rem;
+    font-style: normal;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── FÄHIGKEITEN ── */
+  #faehigkeiten {
+    background: var(--cream);
+  }
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+  .skills-col-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    font-weight: 600;
+  }
+  .skill-item {
+    margin-bottom: 1.6rem;
+  }
+  .skill-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  .skill-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .skill-pct {
+    font-size: 0.78rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .skill-bar {
+    height: 3px;
+    background: var(--fog);
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: linear-gradient(90deg, var(--gold), var(--rust));
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .badge-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .badge {
+    background: var(--white);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.45em 1.1em;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .badge:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+
+  /* ── ERFAHRUNG ── */
+  #erfahrung {
+    background: var(--slate);
+    color: var(--white);
+  }
+  #erfahrung .section-title { color: var(--white); }
+  #erfahrung .section-num { color: var(--gold); }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .exp-card {
+    background: rgba(255,255,255,0.04);
+    border-top: 2px solid var(--gold);
+    padding: 2.2rem;
+    position: relative;
+    transition: background 0.3s, transform 0.3s;
+    overflow: hidden;
+  }
+  .exp-card:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-4px);
+  }
+  .exp-card-featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: none;
+    padding: 0;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+  .exp-card-featured:hover { transform: none; }
+  .exp-featured-info {
+    padding: 2.5rem;
+    border-right: 1px solid rgba(201,168,76,0.2);
+  }
+  .exp-featured-img {
+    background: linear-gradient(145deg, #1e2430, #2a3240);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-logo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .brand-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .brand-tagline {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .exp-period {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+    color: var(--white);
+  }
+  .exp-company {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.06em;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .exp-bullets li {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--gold);
+  }
+
+  /* ── BILDUNG ── */
+  #bildung {
+    background: var(--white);
+  }
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -2.5rem;
+    top: 4px;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translateX(-4.5px);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.2);
+  }
+  .timeline-year {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-place {
+    font-size: 0.82rem;
+    color: rgba(0,0,0,0.45);
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: rgba(0,0,0,0.6);
+    line-height: 1.7;
+  }
+
+  /* ── SPRACHEN ── */
+  #sprachen {
+    background: var(--cream);
+  }
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .lang-card {
+    background: var(--white);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s;
+    border-bottom: 3px solid transparent;
+  }
+  .lang-card:hover {
+    transform: translateY(-6px);
+    border-bottom-color: var(--gold);
+  }
+  .lang-flag {
+    font-size: 2.6rem;
+    margin-bottom: 1rem;
+  }
+  .lang-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .lang-level {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+  .lang-dots {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+  }
+  .lang-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--fog);
+  }
+  .lang-dot.filled { background: var(--gold); }
+
+  /* ── KONTAKT ── */
+  #kontakt {
+    background: var(--ink);
+    color: var(--white);
+    padding: 8rem 0;
+  }
+  #kontakt .section-title { color: var(--white); }
+  .kontakt-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .kontakt-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 2rem;
+  }
+  .kontakt-headline em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+  .kontakt-sub {
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    max-width: 380px;
+    font-weight: 300;
+  }
+  .kontakt-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+  .contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding-bottom: 1.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .contact-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,168,76,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 0.3rem;
+  }
+  .contact-value {
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.8);
+    font-weight: 400;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.3);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-text {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(-8px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { min-height: 100vh; padding: 8rem 2rem 5rem; }
+    .ueber-grid, .skills-layout, .exp-grid, .kontakt-grid { grid-template-columns: 1fr; }
+    .exp-card-featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .exp-featured-img { min-height: 200px; }
+    .lang-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 1.2rem 2rem; }
+    nav ul { display: none; }
+    .container { padding: 0 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">AY<span>.</span>ZA</a>
+  <ul>
+    <li><a href="#ueber">Über mich</a></li>
+    <li><a href="#faehigkeiten">Fähigkeiten</a></li>
+    <li><a href="#erfahrung">Erfahrung</a></li>
+    <li><a href="#bildung">Bildung</a></li>
+    <li><a href="#sprachen">Sprachen</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Bewerbungsportfolio · Ausbildung 2025</span>
+    <h1 class="hero-name">
+      Aymane<em>Zaari</em>
+    </h1>
+    <p class="hero-subtitle">
+      Bewerber für die Ausbildung als<br>
+      <strong style="color:var(--gold-light); font-weight:600; letter-spacing:0.04em">Kaufmann im E-Commerce</strong>
+      <br><br>Motiviert · Digital-affin · Mehrsprachig
+    </p>
+    <a href="#kontakt" class="hero-cta">Jetzt Kontakt aufnehmen</a>
+  </div>
+  <div class="hero-right">
+    <div class="photo-frame">
+      <div class="photo-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Foto einfügen</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Sprachen</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Jahre Erfahrung</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">B2</div>
+        <div class="stat-label">Deutschniveau</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scrollen</span>
+  </div>
+</section>
+
+<!-- ÜBER MICH -->
+<section id="ueber">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">01 /</span>
+      <h2 class="section-title">Über mich</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="ueber-grid">
+      <div class="ueber-text reveal">
+        <p>
+          Ich bin <strong>Aymane Zaari</strong>, ein ehrgeiziger und digital-affiner junger Mann mit einer
+          echten Leidenschaft für E-Commerce, Marketing und unternehmerisches Denken. Durch den
+          Aufbau meiner eigenen Marke <strong>Bezed</strong> habe ich praktische Erfahrungen in den
+          Bereichen Online-Handel, Social-Media-Marketing und Content-Erstellung gesammelt.
+        </p>
+        <p>
+          Ich lerne schnell, arbeite strukturiert und bin hochmotiviert, mein Wissen in einem
+          professionellen Ausbildungsumfeld weiterzuentwickeln. Meine mehrsprachige Kompetenz und
+          mein kulturelles Verständnis ermöglichen mir, in internationalen Teams erfolgreich zu agieren.
+        </p>
+        <div class="strengths-grid" style="margin-top: 2rem;">
+          <div class="strength-card">
+            <div class="icon">🚀</div>
+            <h4>Eigeninitiative</h4>
+            <p>Selbstständiger Aufbau einer eigenen Marke</p>
+          </div>
+          <div class="strength-card">
+            <div class="icon">📊</div>
+            <h4>Analytisch</h4>
+            <p>Datengetriebenes Denken & Marktverständnis</p>
+          </div>
+          <div class="strength-card">
+            <div class="icon">🌍</div>
+            <h4>Mehrsprachig</h4>
+            <p>Kommunikation auf 4 Sprachen</p>
+          </div>
+          <div class="strength-card">
+            <div class="icon">💡</div>
+            <h4>Kreativität</h4>
+            <p>Content-Strategie & visuelle Kommunikation</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="animation-delay:0.2s">
+        <div class="motivation-block">
+          <p>
+            Mein Ziel ist es, durch die Ausbildung zum Kaufmann im E-Commerce fundierte
+            Fachkenntnisse zu erwerben, die ich mit meiner unternehmerischen Praxis verbinden
+            kann — um echten Mehrwert für das Unternehmen zu schaffen.
+          </p>
+          <cite>— Meine Motivation</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FÄHIGKEITEN -->
+<section id="faehigkeiten">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">02 /</span>
+      <h2 class="section-title">Fähigkeiten</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-layout">
+      <div class="reveal">
+        <p class="skills-col-title">Digitale Kompetenzen</p>
+        <div class="skill-item">
+          <div class="skill-meta"><span class="skill-name">Social Media Marketing</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-meta"><span class="skill-name">E-Commerce & Online-Handel</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-meta"><span class="skill-name">Content Creation & Videoproduktion</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-meta"><span class="skill-name">MS Office (Word, Excel, PowerPoint)</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-meta"><span class="skill-name">Print-on-Demand & Produktmanagement</span><span class="skill-pct">82%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+        </div>
+      </div>
+      <div class="reveal" style="animation-delay: 0.2s;">
+        <p class="skills-col-title">Tools & Plattformen</p>
+        <div class="badge-grid">
+          <span class="badge">Instagram</span>
+          <span class="badge">TikTok</span>
+          <span class="badge">Canva</span>
+          <span class="badge">Shopify</span>
+          <span class="badge">CapCut</span>
+          <span class="badge">Meta Ads</span>
+          <span class="badge">Google Analytics</span>
+          <span class="badge">Microsoft Excel</span>
+          <span class="badge">PowerPoint</span>
+          <span class="badge">Print-on-Demand</span>
+          <span class="badge">SEO Grundlagen</span>
+          <span class="badge">E-Mail Marketing</span>
+          <span class="badge">Produktfotografie</span>
+          <span class="badge">Kundenkommunikation</span>
+        </div>
+        <div style="margin-top: 2.5rem;">
+          <p class="skills-col-title">Soft Skills</p>
+          <div class="badge-grid">
+            <span class="badge">Teamfähigkeit</span>
+            <span class="badge">Lernbereitschaft</span>
+            <span class="badge">Eigenverantwortung</span>
+            <span class="badge">Kommunikationsstärke</span>
+            <span class="badge">Problemlösungsorientiert</span>
+            <span class="badge">Zuverlässigkeit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ERFAHRUNG -->
+<section id="erfahrung">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">03 /</span>
+      <h2 class="section-title">Erfahrung</h2>
+      <div class="section-line" style="background: linear-gradient(to right, var(--gold), transparent);"></div>
+    </div>
+    <div class="exp-grid">
+      <!-- Featured: Bezed -->
+      <div class="exp-card exp-card-featured reveal">
+        <div class="exp-featured-info">
+          <p class="exp-period">2022 – Heute</p>
+          <h3 class="exp-role">Gründer & Brand Manager</h3>
+          <p class="exp-company">Bezed · Print-on-Demand Bekleidungsmarke</p>
+          <ul class="exp-bullets">
+            <li>Eigenständiger Aufbau einer Print-on-Demand-Marke von Grund auf</li>
+            <li>Entwicklung und Umsetzung der Social-Media-Strategie auf Instagram & TikTok</li>
+            <li>Erstellung von Werbeinhalten: Videoproduktion, Bildbearbeitung, Copywriting</li>
+            <li>Produktmanagement: Sortimentsplanung, Preisgestaltung, Lieferantenkoordination</li>
+            <li>Kundenservice und Community-Management in mehreren Sprachen</li>
+            <li>Analyse von Kampagnenkennzahlen und Optimierung der Werbeanzeigen</li>
+          </ul>
+        </div>
+        <div class="exp-featured-img">
+          <div class="brand-logo-placeholder">
+            <div class="brand-letter">BEZED</div>
+            <div class="brand-tagline">Print · Fashion · Identity</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="exp-card reveal">
+        <p class="exp-period">2023 – Heute</p>
+        <h3 class="exp-role">Content Creator</h3>
+        <p class="exp-company">Selbstständig · Social Media</p>
+        <ul class="exp-bullets">
+          <li>Produktion von Kurzvideos und Reels für mehrere Plattformen</li>
+          <li>Aufbau einer engagierten Online-Community</li>
+          <li>Planung und Umsetzung von Redaktionsplänen</li>
+          <li>Trendanalyse und plattformspezifische Anpassung von Inhalten</li>
+        </ul>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="exp-card reveal" style="animation-delay:0.15s">
+        <p class="exp-period">2022 – 2023</p>
+        <h3 class="exp-role">Online-Marketing Assistent</h3>
+        <p class="exp-company">Praktische Erfahrung · Eigeninitiative</p>
+        <ul class="exp-bullets">
+          <li>Planung und Verwaltung von Social-Media-Werbekampagnen</li>
+          <li>Marktrecherche und Wettbewerbsanalyse im E-Commerce-Bereich</li>
+          <li>Erstellung von Produktbeschreibungen und SEO-optimierten Texten</li>
+          <li>Auswertung von Verkaufskennzahlen mit Excel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BILDUNG -->
+<section id="bildung">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">04 /</span>
+      <h2 class="section-title">Bildung</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">2025 – Angestrebt</p>
+        <h3 class="timeline-title">Ausbildung: Kaufmann im E-Commerce</h3>
+        <p class="timeline-place">Angestrebter Ausbildungsbetrieb · Deutschland</p>
+        <p class="timeline-desc">Geplanter Start der dualen Ausbildung mit Fokus auf digitalen Handel, E-Commerce-Prozesse, Online-Marketing und kaufmännische Grundlagen.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">2022 – 2024</p>
+        <h3 class="timeline-title">Deutschkurse (B1 & B2)</h3>
+        <p class="timeline-place">Sprachschule · Marokko / Online</p>
+        <p class="timeline-desc">Intensives Deutschstudium bis zum B2-Niveau mit Fokus auf schriftliche und mündliche Kommunikation sowie Prüfungsvorbereitung (TELC-Prüfung).</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-year">Abitur / Baccalauréat</p>
+        <h3 class="timeline-title">Allgemeine Hochschulreife</h3>
+        <p class="timeline-place">Gymnasium · Marokko</p>
+        <p class="timeline-desc">Erfolgreicher Abschluss der Sekundarstufe. Schwerpunkte: Wirtschaft, Fremdsprachen und Informatik.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPRACHKENNTNISSE -->
+<section id="sprachen">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">05 /</span>
+      <h2 class="section-title">Sprachkenntnisse</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-card reveal">
+        <div class="lang-flag">🇲🇦</div>
+        <h3 class="lang-name">Arabisch</h3>
+        <p class="lang-level">Muttersprache</p>
+        <div class="lang-dots">
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+        </div>
+      </div>
+      <div class="lang-card reveal" style="animation-delay:0.1s">
+        <div class="lang-flag">🇫🇷</div>
+        <h3 class="lang-name">Französisch</h3>
+        <p class="lang-level">Sehr gut (C1)</p>
+        <div class="lang-dots">
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot"></div>
+        </div>
+      </div>
+      <div class="lang-card reveal" style="animation-delay:0.2s">
+        <div class="lang-flag">🇬🇧</div>
+        <h3 class="lang-name">Englisch</h3>
+        <p class="lang-level">Gut (B2)</p>
+        <div class="lang-dots">
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot"></div>
+        </div>
+      </div>
+      <div class="lang-card reveal" style="animation-delay:0.3s">
+        <div class="lang-flag">🇩🇪</div>
+        <h3 class="lang-name">Deutsch</h3>
+        <p class="lang-level">Gut (B2)</p>
+        <div class="lang-dots">
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot filled"></div>
+          <div class="lang-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="container">
+    <div class="kontakt-grid">
+      <div class="reveal">
+        <h2 class="kontakt-headline">
+          Lassen Sie uns<em>zusammenarbeiten.</em>
+        </h2>
+        <p class="kontakt-sub">
+          Ich freue mich auf Ihre Rückmeldung und bin offen für ein persönliches Gespräch oder
+          ein Vorstellungsgespräch. Ich bin flexibel und stehe kurzfristig zur Verfügung.
+        </p>
+      </div>
+      <div class="kontakt-info reveal" style="animation-delay:0.2s">
+        <div class="contact-row">
+          <div class="contact-icon">✉</div>
+          <div>
+            <p class="contact-label">E-Mail</p>
+            <p class="contact-value">aymane.zaari@email.com</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📱</div>
+          <div>
+            <p class="contact-label">Telefon</p>
+            <p class="contact-value">+49 XXX XXX XXXX</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <p class="contact-label">Standort</p>
+            <p class="contact-value">Marokko · Bereit für Umzug nach Deutschland</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🔗</div>
+          <div>
+            <p class="contact-label">Social Media / Bezed</p>
+            <p class="contact-value">@bezed.official</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">AY<span>.</span>ZA — Portfolio 2025</div>
+  <div class="footer-text">Aymane Zaari · Bewerber Kaufmann im E-Commerce</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const trail  = document.getElementById('cursorTrail');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+    trail.style.left  = e.clientX + 'px';
+    trail.style.top   = e.clientY + 'px';
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // IntersectionObserver for reveals + skill bars + timeline
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      // Animate skill bars
+      entry.target.querySelectorAll('.skill-fill').forEach(fill => {
+        fill.style.width = fill.dataset.width + '%';
+      });
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => io.observe(el));
+
+  // Also trigger skill bars when section is in view
+  const skillsSection = document.getElementById('faehigkeiten');
+  const skillsObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.skill-fill').forEach(fill => {
+          fill.style.width = fill.dataset.width + '%';
+        });
+        skillsObs.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  skillsObs.observe(skillsSection);
+</script>
+</body>
+</html>
